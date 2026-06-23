@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of CSE | Kings Engineering College</title>
+    <meta name="description" content="Explore Kings Engineering College's Department of Computer Science & Engineering. Discover our 6 premier B.E. courses, distinguished faculty, and state-of-the-art facilities.">
+    <!-- Link to External Layout Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Internal CSS for Faculty Details Table -->
+    <style>
+        /* Table Layout & Container */
+        .faculty-table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 35px;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .faculty-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Table Headers */
+        .faculty-table th {
+            background: linear-gradient(90deg, #8b5cf6 0%, #b58900 100%);
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            padding: 20px 24px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+        }
+
+        /* Table Data Cells */
+        .faculty-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            color: #334155;
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+
+        /* Zebra Striping & Interactive Hover Glow */
+        .faculty-table tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.015);
+        }
+
+        .faculty-table tr {
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .faculty-table tr:hover {
+            background-color: rgba(139, 92, 246, 0.05);
+        }
+
+        .faculty-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Faculty Profile Card within Cell */
+        .faculty-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .faculty-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #d4af37;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+        }
+
+        .fac-name {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 1rem;
+        }
+
+        .fac-desig {
+            font-size: 0.75rem;
+            color: #64748b;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* Specialized tags */
+        .spec-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(139, 92, 246, 0.1);
+            color: #6d28d9;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+        }
+
+        .email-link {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .email-link:hover {
+            color: #9b51e0;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo-block">
+                <img src="assets/logo2.webp" alt="KEC Logo" class="logo-img">
+                <div class="logo-text">
+                    <!-- Inline CSS on Header Branding Details -->
+                    <span class="college" style="font-size: 0.75rem; font-weight: 700; color: #8b5cf6; text-transform: uppercase; letter-spacing: 2.5px; font-family: 'Outfit', sans-serif;">Kings Engineering College</span>
+                    <span class="dept" style="font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 700; color: #0f172a; letter-spacing: 0.5px;">Computer Science & Engineering</span>
+                </div>
+            </a>
+            <button class="mobile-nav-toggle" id="navToggle" aria-label="Toggle Navigation">☰</button>
+            <nav id="navMenu">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#programs">B.E. Programs</a></li>
+                    <li><a href="#faculty">Faculty</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <!-- Inline CSS on Hero Main Heading with custom neon text shadow -->
+                <h1 style="font-family: 'Outfit', sans-serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; color: #0f172a; text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8); text-transform: uppercase; letter-spacing: 1px;">
+                    Kings Engineering College
+                </h1>
+                <p class="hero-description">
+                    Welcome to the core hub of innovation and academic excellence. Our department integrates theoretical foundations with practical system design to prepare the leaders of tomorrow's technological landscape.
+                </p>
+                <div class="hero-actions">
+                    <a href="#programs" class="btn btn-primary">Explore 6 B.E. Courses</a>
+                    <a href="#about" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <div class="intro-grid">
+            <div class="glass-panel" style="padding: 40px; border-radius: 16px;">
+                <!-- Inline CSS on Section Heading -->
+                <h2 style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 700; color: #0f172a; text-shadow: none; margin-bottom: 20px;">
+                    Pioneering Modern Computing
+                </h2>
+                <p style="color: #334155; font-size: 1.05rem; margin-bottom: 20px;">
+                    Established with a vision to deliver world-class technical education, our department has grown into an epicenter for computing research and education. We provide robust experimental infrastructure, including holographic labs, digital design tools, and AI server arrays.
+                </p>
+                <p style="color: #334155; font-size: 1.05rem; margin-bottom: 30px;">
+                    Through collaboration with global technology leaders, our curriculum is engineered to reflect modern demands. Students engage in project-based learning, developing systems ranging from local web structures to globally distributed machine learning models.
+                </p>
+                
+                <!-- Department Image inside the page (Box Shadow & Hover effect) -->
+                <img src="assets/image.webp" alt="Kings Campus" class="about-image" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); transition: transform 0.3s; cursor: zoom-in;" onmouseover="this.style.transform='scale(1.015)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            
+            <!-- Showcase Panel -->
+            <div class="border-image-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 700; color: #b58900; text-shadow: none; margin-bottom: 15px;">
+                        Campus View Tour
+                    </h3>
+                    <p style="color: #334155; font-size: 0.95rem; margin-bottom: 20px;">
+                        Watch our official campus tour and facility video, and listen to the student welcome address.
+                    </p>
+                    
+                    <div class="media-container">
+                        <video controls poster="assets/image.webp" preload="metadata">
+                            <source src="assets/college video2.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; border-top: 1px solid rgba(0, 0, 0, 0.08); padding-top: 25px;">
+                    <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 700; color: #8b5cf6; text-shadow: none; margin-bottom: 10px;">
+                        Future Engineers Welcome
+                    </h4>
+                    <p style="color: #475569; font-size: 0.85rem; margin-bottom: 10px;">
+                        Listen to our message for future engineers.
+                    </p>
+                    <audio controls preload="metadata">
+                        <source src="assets/intro.wav" type="audio/wav">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Offered Section (List-Based layout) -->
+    <section id="programs" style="background: rgba(13, 20, 38, 0.3); border-top: 1px solid rgba(255, 255, 255, 0.03); border-bottom: 1px solid rgba(255, 255, 255, 0.03);">
+        <div class="container">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto 50px auto;">
+                <!-- Inline CSS on Section Heading -->
+                <h2 style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 700; color: #0f172a; text-shadow: none; margin-bottom: 15px;">
+                    6 Premier B.E. Programs
+                </h2>
+                <p style="color: #334155; font-size: 1.05rem;">
+                    Kings Engineering College offers 6 specialized Bachelor of Engineering (B.E.) programs tailored to modern software, hardware, and analytical tracks.
+                </p>
+            </div>
+            
+            <div class="programs-container">
+                <!-- Programs Offered List -->
+                <ul class="program-list">
+                    <!-- Course 1 -->
+                    <li class="glass-panel program-card">
+                        <span class="program-num">01</span>
+                        <h3>B.E. Computer Science & Engineering</h3>
+                        <p>Our core undergraduate curriculum covering software engineering, database design, computer networks, and full-stack systems architecture.</p>
+                        <span class="program-badge">4 Years / Core</span>
+                    </li>
+                    
+                    <!-- Course 2 -->
+                    <li class="glass-panel program-card">
+                        <span class="program-num">02</span>
+                        <h3>B.E. CSE (Artificial Intelligence & Machine Learning)</h3>
+                        <p>Specialized track focusing on deep learning algorithms, neural network design, computer vision, and cognitive computing modules.</p>
+                        <span class="program-badge">4 Years / AI Specialization</span>
+                    </li>
+                    
+                    <!-- Course 3 -->
+                    <li class="glass-panel program-card">
+                        <span class="program-num">03</span>
+                        <h3>B.E. CSE (Data Science)</h3>
+                        <p>Focuses on big data frameworks, statistical computing, visualization matrices, data mining pipelines, and predictive analytics.</p>
+                        <span class="program-badge">4 Years / Analytics Specialization</span>
+                    </li>
+                    
+                    <!-- Course 4 -->
+                    <li class="glass-panel program-card">
+                        <span class="program-num">04</span>
+                        <h3>B.E. CSE (Cyber Security)</h3>
+                        <p>Designed for information assurance, cryptography algorithms, network defense parameters, ethical hacking, and cyber threat management.</p>
+                        <span class="program-badge">4 Years / Security Specialization</span>
+                    </li>
+                    
+                    <!-- Course 5 -->
+                    <li class="glass-panel program-card">
+                        <span class="program-num">05</span>
+                        <h3>B.E. CSE (Internet of Things)</h3>
+                        <p>Deals with smart sensor networks, wireless networking topologies, cyber-physical automation, and embedded systems architecture.</p>
+                        <span class="program-badge">4 Years / Hardware Specialization</span>
+                    </li>
+                    
+                    <!-- Course 6 -->
+                    <li class="glass-panel program-card">
+                        <span class="program-num">06</span>
+                        <h3>B.E. Information Technology & Systems</h3>
+                        <p>Integrates advanced cloud technologies, database admin systems, enterprise computing structures, and IT services management.</p>
+                        <span class="program-badge">4 Years / IT Track</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Details Section (Table-Based layout) -->
+    <section id="faculty" class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto 35px auto;">
+            <!-- Inline CSS on Section Heading -->
+            <h2 style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 700; color: #0f172a; text-shadow: none; margin-bottom: 15px;">
+                Distinguished Faculty Members
+            </h2>
+            <p style="color: #334155; font-size: 1.05rem;">
+                Learn from our team of industry experts, experienced researchers, and passionate mentors driving computing research forward.
+            </p>
+        </div>
+
+        <!-- Faculty Details Table Container -->
+        <div class="faculty-table-container">
+            <table class="faculty-table">
+                <thead>
+                    <tr>
+                        <th>Faculty Profile</th>
+                        <th>Research Domain</th>
+                        <th>Academic Record</th>
+                        <th>Email Contact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="faculty-profile">
+                                <div class="faculty-avatar" style="background: #252836; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; color: #d4af37; font-weight: 700; font-size: 1.2rem;">SJ</div>
+                                <div>
+                                    <span class="fac-name">Dr. Sarah Jenkins</span>
+                                    <span class="fac-desig">Professor & Head of Department</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="spec-badge">Quantum Computing</span></td>
+                        <td>Ph.D. from MIT, 18+ Years Exp.</td>
+                        <td><a href="mailto:s.jenkins@kings.edu" class="email-link">s.jenkins@kings.edu</a></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="faculty-profile">
+                                <div class="faculty-avatar" style="background: #252836; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; color: #d4af37; font-weight: 700; font-size: 1.2rem;">AC</div>
+                                <div>
+                                    <span class="fac-name">Dr. Alan Chen</span>
+                                    <span class="fac-desig">Associate Professor</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="spec-badge">Computer Vision & AI</span></td>
+                        <td>Ph.D. from Stanford, 12+ Years Exp.</td>
+                        <td><a href="mailto:a.chen@kings.edu" class="email-link">a.chen@kings.edu</a></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="faculty-profile">
+                                <div class="faculty-avatar" style="background: #252836; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; color: #d4af37; font-weight: 700; font-size: 1.2rem;">EM</div>
+                                <div>
+                                    <span class="fac-name">Prof. Elena Rostova</span>
+                                    <span class="fac-desig">Assistant Professor</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="spec-badge">Cyber Security</span></td>
+                        <td>M.Tech. from Oxford, 8+ Years Exp.</td>
+                        <td><a href="mailto:e.rostova@kings.edu" class="email-link">e.rostova@kings.edu</a></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="faculty-profile">
+                                <div class="faculty-avatar" style="background: #252836; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; color: #d4af37; font-weight: 700; font-size: 1.2rem;">MR</div>
+                                <div>
+                                    <span class="fac-name">Dr. Marcus Reed</span>
+                                    <span class="fac-desig">Assistant Professor</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="spec-badge">Big Data & IoT</span></td>
+                        <td>Ph.D. from UC Berkeley, 6+ Years Exp.</td>
+                        <td><a href="mailto:m.reed@kings.edu" class="email-link">m.reed@kings.edu</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer id="contact">
+        <div class="container footer-grid">
+            <div>
+                <div class="footer-logo">
+                    <span class="college">Kings Engineering College</span>
+                    <h4>Department of CSE</h4>
+                </div>
+                <p class="footer-description">
+                    Empowering students to solve the world's most complex challenges through code, collaboration, and continuous learning.
+                </p>
+            </div>
+            
+            <div class="footer-links">
+                <h5>Useful Links</h5>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Department</a></li>
+                    <li><a href="#programs">B.E. Programs</a></li>
+                    <li><a href="#faculty">Faculty Directory</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h5>Contact Info</h5>
+                <p>📍 Tech Campus, Sector 4, Bangalore, India</p>
+                <p>📞 +91 (80) 555-0199</p>
+                <p>✉️ cse.admissions@kings.edu</p>
+            </div>
+        </div>
+        
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Kings Engineering College. All rights reserved.</p>
+            <p>designed by md_saajid</p>
+        </div>
+    </footer>
+
+    <!-- Interactive script for responsive mobile menu toggling -->
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            navToggle.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close menu when link is clicked
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                navToggle.textContent = '☰';
+                
+                // Set active class
+                navLinks.forEach(item => item.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
